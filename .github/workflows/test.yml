@@ -35,6 +35,7 @@ jobs:
         run: |
           source /opt/ros/jazzy/setup.bash
           source /tmp/ros_install/setup.bash
+          python3 -m pytest test/test_copyright.py -v -s
           colcon --log-base /tmp/ros_log test \
             --base-paths "$GITHUB_WORKSPACE" \
             --build-base /tmp/ros_build \
