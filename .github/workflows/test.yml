@@ -31,5 +31,5 @@ jobs:
         run: |
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
-          colcon test --packages-select sensor_median_filter --return-code-on-test-failure
+          colcon test --packages-select sensor_median_filter
           colcon test-result --verbose
