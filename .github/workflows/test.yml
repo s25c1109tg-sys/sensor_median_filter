@@ -25,11 +25,19 @@ jobs:
       - name: Build
         run: |
           source /opt/ros/jazzy/setup.bash
-          colcon build --packages-select sensor_median_filter
+          colcon --log-base /tmp/ros_log build \
+            --base-paths "$GITHUB_WORKSPACE" \
+            --build-base /tmp/ros_build \
+            --install-base /tmp/ros_install \
+            --packages-select sensor_median_filter
 
       - name: Test
         run: |
           source /opt/ros/jazzy/setup.bash
-          source install/setup.bash
-          colcon test --packages-select sensor_median_filter
-          colcon test-result --verbose
+          source /tmp/ros_install/setup.bash
+          colcon --log-base /tmp/ros_log test \
+            --base-paths "$GITHUB_WORKSPACE" \
+            --build-base /tmp/ros_build \
+            --install-base /tmp/ros_install \
+            --packages-select sensor_median_filter
+          colcon test-result --test-result-base /tmp/ros_build --verbose
